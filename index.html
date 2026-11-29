@@ -308,7 +308,6 @@ footer .brand span{font-size:1rem;color:#fff}
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-ghost js-wa" href="#contact">Book a viewing</a>
       </div>
-      <p class="fact"><span><i class="dot site"></i><b id="nSite">15</b>&nbsp;on site</span><span><i class="dot port"></i><b id="nPort">7</b>&nbsp;at port</span></p>
     </div>
 
     <button class="skip video-only" id="skip" type="button">Skip intro</button>
@@ -430,10 +429,7 @@ footer .brand span{font-size:1rem;color:#fff}
 const WHATSAPP = "923326138818";
 const REVEAL_AT = 6; // seconds into the video when the name and slogan appear
 
-/* ===== Stock counts shown in the hero ===== */
-const STOCK = { site: 15, port: 7 };
 const wa = (msg) => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : "#contact";
-document.getElementById("nSite").textContent = STOCK.site; document.getElementById("nPort").textContent = STOCK.port;
 document.querySelectorAll(".js-wa").forEach(a=>{ if(WHATSAPP){ a.href=wa("Hello New Majid Motors, I'd like to book a viewing."); a.target="_blank"; a.rel="noopener"; }});
 
 /* ===== Client reviews: paste REAL reviews here (from PakWheels, Google or WhatsApp, with the client's permission).
@@ -500,7 +496,12 @@ window.startVideoHero = ()=>{
 // try the 3D garage first (WebGL2 needed); fall back to the video if it doesn't start
 window.__try3d = (()=>{ try { return !!document.createElement("canvas").getContext("webgl2"); } catch(e){ return false; } })();
 if (!window.__try3d) startVideoHero();
-else setTimeout(()=>{ if (!window.__3dLoading) startVideoHero(); }, 3500);
+else {
+  // keep the 3D garage: show its loading bar straight away (never the video) while three.js and the model download;
+  // the video is only a last resort if the 3D code never starts at all (e.g. the CDN is blocked)
+  document.getElementById("top").classList.add("three-loading");
+  setTimeout(()=>{ if (!window.__3dLoading) { document.getElementById("top").classList.remove("three-loading"); startVideoHero(); } }, 20000);
+}
 portrait.addEventListener("change", ()=>{ if (!window.__videoStarted) return; const t=v.currentTime; load(); v.addEventListener("loadedmetadata",()=>{ v.currentTime=Math.min(t,v.duration-0.05); },{once:true}); });
 
 document.getElementById("replay").addEventListener("click", ()=>{
@@ -608,7 +609,7 @@ try {
   const SWATCH = ["#fefefe","#cdcdcd","#010101","#0f0f0f","#0a0a0a","#818181","#676767","#353535","#141414","#404040","#338ee5","#080808","#020202","#199519","#1a1a1a","#000000"];
   const BODY = 0, GLASS = 10, LAMP = 16, LENS = 17, TAIL = 18;   // white swatch = bodywork, blue swatch = glass; slot 16 = headlamp lenses (glass at the front corners)
 
-  const timeout = setTimeout(() => fail("model load timeout"), 30000);
+  const timeout = setTimeout(() => fail("model load timeout"), 120000);   // generous: slow mobile data still gets the 3D car
   loader.load(MODEL, (gltf) => {
     clearTimeout(timeout);
     if (window.__videoStarted) return;
