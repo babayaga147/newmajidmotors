@@ -775,10 +775,11 @@ try {
       startBuf = ac.createBuffer(ch, a + x - s0, sr); idleBuf = ac.createBuffer(ch, n, sr);
       for (let c = 0; c < ch; c++) {
         const d = buf.getChannelData(c), st = startBuf.getChannelData(c), id = idleBuf.getChannelData(c);
-        for (let i = 0; i < st.length; i++) st[i] = d[s0 + i] * (i > st.length - x ? (st.length - i) / x : 1);
-        for (let i = 0; i < n; i++) {           // crossfade the tail into the head so the loop has no seam
-          const t = i < x ? i / x : 1;
-          id[i] = d[a + x + i] * t + (i < x ? d[e - x + i] * (1 - t) : 0);
+        for (let i = 0; i < st.length; i++) st[i] = d[s0 + i];   // start-up, ends exactly where the idle loop begins
+        for (let i = 0; i < n; i++) id[i] = d[a + x + i];        // idle: samples a+x .. e
+        for (let j = 0; j < x; j++) {                            // tail fades into the audio just before the loop start,
+          const t = j / x;                                       // so the wrap back to a+x is continuous (no jump, no click)
+          id[n - x + j] = d[e - x + j] * (1 - t) + d[a + j] * t;
         }
       }
       if (running && !srcs.length) playEngine();
@@ -794,8 +795,8 @@ try {
       master.gain.setValueAtTime(0, t); master.gain.linearRampToValueAtTime(0.9, t + 0.06);
       const s1 = ac.createBufferSource(); s1.buffer = startBuf; s1.connect(master); s1.start(t);
       const s2 = ac.createBufferSource(); s2.buffer = idleBuf; s2.loop = true; s2.connect(master);
-      s2.start(t + startBuf.duration - XF);
-      // the ignition clip fades out over XF while the idle loop starts from a matching point
+      s2.start(t + startBuf.duration);   // sample-exact hand-over
+      // the idle loop starts the instant the start-up clip ends
       srcs = [s1, s2];
     }
     const btnEngine = document.getElementById("btnEngine"), btnLamps = document.getElementById("btnLamps"), btnSpin = document.getElementById("btnSpin");
