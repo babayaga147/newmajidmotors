@@ -161,63 +161,49 @@ body:not(.revealed) .nav{opacity:0;transform:translateY(-14px);pointer-events:no
 .skip:hover{color:var(--gold-1)}
 .revealed .skip{opacity:0;pointer-events:none}
 
-/* ---------- inventory ---------- */
-.inv,.close{--bg:#f5f4f0;--bg-2:#ffffff;--line:#e4e2dc;--line-2:#d6d3ca;--ink:#14130f;--muted:#5b5850;--dim:#857f73;--gold:#14130f;color:var(--ink);background-color:var(--bg)}
-.inv{padding:clamp(80px,12vh,130px) 0 clamp(80px,10vh,120px);background:
-  radial-gradient(900px 400px at 50% 0%,rgba(214,169,69,.07),transparent 70%),var(--bg)}
+/* ---------- story / import / reviews ---------- */
+.story,.import,.reviews,.close{--bg:#f5f4f0;--bg-2:#ffffff;--line:#e4e2dc;--line-2:#d6d3ca;--ink:#14130f;--muted:#5b5850;--dim:#857f73;--gold:#14130f;color:var(--ink);background-color:var(--bg)}
 .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-.inv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
-.inv h2{font-family:var(--serif);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(2.4rem,4.6vw,4rem);line-height:1;margin-top:14px;letter-spacing:.01em}
-.inv h2 em{font-style:italic;background:linear-gradient(100deg,#6b675f,#9a968d);-webkit-background-clip:text;background-clip:text;color:transparent}
-.inv-sub{color:var(--muted);max-width:44ch;margin-top:16px;line-height:1.6;font-size:1rem}
-.filters{display:flex;gap:6px;padding:5px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg-2)}
-.filters button{height:42px;padding:0 18px;border-radius:999px;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s,transform .2s}
-.filters button:hover{color:var(--ink)}
-.filters button:active{transform:scale(.97)}
-.filters button[aria-pressed="true"]{background:#14130f;color:#fff;box-shadow:inset 0 0 0 1px rgba(214,169,69,.35)}
-.filters small{font-size:.72rem;color:var(--dim);font-weight:600}
-.filters [aria-pressed="true"] small{color:#bdbab2}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ph{position:relative;margin:-24px -24px 20px;aspect-ratio:3/2;overflow:hidden;border-radius:13px 13px 0 0;isolation:isolate;
-  background:radial-gradient(70% 90% at 50% -10%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),linear-gradient(180deg,#141416 0%,#0a0a0b 62%,#050505 100%)}
-.ph::before{content:"";position:absolute;left:8%;right:8%;top:62%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);z-index:1}
-.ph::after{content:"";position:absolute;left:50%;top:-30%;width:140%;height:90%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);pointer-events:none}
-.ph-show{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 20px 8%;text-align:center;transition:transform .6s var(--ease)}
-.ph-make{font-family:var(--race);font-style:italic;text-transform:uppercase;letter-spacing:.06em;line-height:1;font-size:clamp(1.5rem,2.4vw,2.1rem);
-  background:linear-gradient(180deg,#ffffff 0%,#d9dbde 48%,#8d9298 52%,#e8e9eb 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-8deg)}
-.ph-model{font-size:.7rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.ph-flag{position:absolute;left:18px;top:16px;width:30px;opacity:.55;z-index:2}
-.ph-reflect{position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 60%);pointer-events:none}
-.car:hover .ph-show{transform:translateY(-3px)}
-.ph > img.ph-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;transition:transform .6s var(--ease)}
-.car:hover .ph > img.ph-photo{transform:scale(1.03)}
-.ph.has-photo .ph-show,.ph.has-photo .ph-flag{display:none}
-.car{position:relative;display:flex;flex-direction:column;min-height:196px;padding:24px 24px 20px;border:1px solid var(--line);border-radius:14px;
-  background:var(--bg-2);box-shadow:0 1px 2px rgba(20,19,15,.04);overflow:hidden;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
-.car::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(214,169,69,.12) 50%,transparent 70%);transform:translateX(-100%);transition:transform .9s var(--ease);pointer-events:none}
-.car:hover{transform:translateY(-2px);border-color:rgba(154,116,32,.5);box-shadow:0 22px 50px -26px rgba(20,19,15,.35)}
-.car:hover::before{transform:translateX(100%)}
-.car .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.make{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap}
-.status.site{color:#17734a;background:rgba(63,191,127,.1);box-shadow:inset 0 0 0 1px rgba(63,191,127,.3)}
-.status.port{color:#b2382d;background:rgba(224,86,74,.1);box-shadow:inset 0 0 0 1px rgba(224,86,74,.32)}
-.status .dot{width:6px;height:6px}
-.status.port .dot{animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.model{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,2.1vw,1.95rem);line-height:1.08;margin-top:18px;letter-spacing:.01em}
-.note{color:var(--muted);font-size:.86rem;margin-top:6px}
-.car .bottom{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:auto}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:.68rem;font-weight:600;letter-spacing:.08em;color:var(--dim);border:1px solid var(--line-2);border-radius:6px;padding:4px 8px}
-.tag.ev{color:#14130f;border-color:#14130f}
-.ask{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:6px;position:relative;padding:6px 0}
-.ask::after{content:"";position:absolute;left:0;right:18px;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.ask:hover::after{transform:scaleX(1)}
-.ask svg{width:12px;height:12px;transition:transform .3s var(--ease)}
-.ask:hover svg{transform:translateX(3px)}
-.car.hide{display:none}
+.story h2,.import h2,.reviews h2{font-family:var(--serif);font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(2.2rem,4.2vw,3.7rem);line-height:1.02;margin-top:14px;letter-spacing:.01em}
+.story h2 em,.import h2 em,.reviews h2 em{font-style:italic;background:linear-gradient(100deg,#6b675f,#9a968d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.08rem;line-height:1.65;color:var(--ink);max-width:56ch;margin-top:22px}
+.story{padding:clamp(80px,12vh,130px) 0}
+.story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:center}
+.story-copy > p:not(.eyebrow):not(.lead){color:var(--muted);line-height:1.65;margin-top:14px;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:1px solid var(--line-2)}
+.stats div{padding:18px 16px 0 0}
+.stats dt{font-family:var(--race);font-size:clamp(1.3rem,2vw,1.7rem);line-height:1}
+.stats dd{font-size:.78rem;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.story-pic{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#0a0a0a;box-shadow:0 30px 60px -30px rgba(20,19,15,.5)}
+.story-pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.story-pic:hover img{transform:scale(1.03)}
+.import{padding:clamp(80px,12vh,130px) 0;border-top:1px solid var(--line);background:var(--bg-2)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;padding:0}
+.steps li{position:relative;padding:26px 22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--bg);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.steps li:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 22px 50px -30px rgba(20,19,15,.35)}
+.steps .n{font-family:var(--race);font-size:.85rem;color:var(--dim);letter-spacing:.1em}
+.steps h3{font-family:var(--serif);font-weight:700;font-size:1.3rem;margin-top:22px;line-height:1.15}
+.steps p{color:var(--muted);font-size:.92rem;line-height:1.6;margin-top:10px}
+.brands{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.brands span{font-family:var(--race);font-style:italic;text-transform:uppercase;font-size:clamp(.9rem,1.3vw,1.1rem);letter-spacing:.06em;color:#8a867d;transition:color .25s}
+.brands span:hover{color:var(--ink)}
+.reviews{padding:clamp(80px,12vh,130px) 0;border-top:1px solid var(--line)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.rev-grid:empty{display:none}
+.rev{padding:26px 24px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2);display:flex;flex-direction:column;gap:14px;transition:transform .3s var(--ease),box-shadow .3s}
+.rev:hover{transform:translateY(-2px);box-shadow:0 22px 50px -30px rgba(20,19,15,.35)}
+.rev .stars{color:#14130f;letter-spacing:.18em;font-size:.95rem}
+.rev blockquote{margin:0;font-size:1rem;line-height:1.6}
+.rev cite{font-style:normal;font-size:.8rem;color:var(--muted);margin-top:auto}
+.rev-empty{margin-top:28px;max-width:60ch}
+.rev-empty p{color:var(--muted);line-height:1.65;font-size:1.02rem}
+.rev-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn-ghost-d{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;border:1px solid #14130f;color:#14130f;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn-ghost-d:hover{transform:translateY(-2px);background:#14130f;color:#fff}
+.btn-ghost-d:active{transform:scale(.97)}
+.reviews .btn-gold{background:#14130f;color:#fff}
+@media (max-width:1024px){.steps{grid-template-columns:repeat(2,1fr)}.rev-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.story-grid{grid-template-columns:1fr}.story-pic{order:-1}.steps,.rev-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stats dd{font-size:.7rem}.rev-actions .btn,.rev-actions .btn-ghost-d{width:100%}}
 
 /* ---------- close + footer ---------- */
 .close{border-top:1px solid var(--line);padding:clamp(60px,9vh,96px) 0;text-align:center;background:radial-gradient(700px 300px at 50% 100%,rgba(20,19,15,.05),transparent 70%),var(--bg)}
@@ -243,7 +229,6 @@ footer .brand span{font-size:1rem;color:#fff}
 @media (max-width:560px){footer .f-grid{grid-template-columns:1fr;gap:32px}}
 
 /* ---------- responsive ---------- */
-@media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){
   .nav-links a:not(.btn){display:none}
   .nav .wrap{height:70px}
@@ -262,10 +247,6 @@ footer .brand span{font-size:1rem;color:#fff}
   .ctrls{top:82px;bottom:auto;right:16px;flex-direction:column}
   .ctrl{width:40px;height:40px}
   .skip{bottom:auto;top:86px;left:16px;transform:none}
-  .inv-head{flex-direction:column;align-items:stretch}
-  .filters{overflow-x:auto}
-  .filters button{flex:1;justify-content:center;padding:0 12px}
-  .grid{grid-template-columns:1fr}
   .credit{margin-left:0;text-align:left;width:100%}
 }
 @media (max-width:760px) and (max-height:700px){.fact{display:none}}
@@ -282,7 +263,9 @@ footer .brand span{font-size:1rem;color:#fff}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="New Majid Motors home"><img src="assets/flags.svg" alt="" width="58" height="36"><span>New Majid Motors</span></a>
     <nav class="nav-links">
-      <a href="#inventory">Inventory</a>
+      <a href="#story">Our story</a>
+      <a href="#import">Import</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Visit</a>
       <a class="btn btn-gold js-wa" href="#contact">Enquire<span class="long"> now</span></a>
     </nav>
@@ -321,7 +304,7 @@ footer .brand span{font-size:1rem;color:#fff}
       <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
       <p class="slogan">The Luxury Car Hub</p>
       <div class="hero-meta">
-        <a class="btn btn-gold" href="#inventory">View inventory
+        <a class="btn btn-gold" href="#story">Our story
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-ghost js-wa" href="#contact">Book a viewing</a>
       </div>
@@ -352,21 +335,52 @@ footer .brand span{font-size:1rem;color:#fff}
     </div>
   </section>
 
-  <section class="inv" id="inventory">
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <p class="eyebrow">Our story</p>
+        <h2>Lahore&rsquo;s house of <em>imported luxury</em></h2>
+        <p class="lead">New Majid Motors imports and sells luxury cars from its showroom on Main Boulevard, Defence, Lahore. The business describes itself as the largest importer and dealer of luxury cars in the city, and it deals in all kinds of imported cars, from executive saloons to full-size SUVs.</p>
+        <p>We have listed our cars online since 2015, and today we are a verified dealer on PakWheels, Pakistan&rsquo;s biggest car marketplace. Every car can be seen in person at the showroom before you buy.</p>
+        <dl class="stats">
+          <div><dt>2015</dt><dd>Listing cars online since</dd></div>
+          <div><dt>Verified</dt><dd>Dealer on PakWheels</dd></div>
+          <div><dt>10am&ndash;8pm</dt><dd>Showroom hours</dd></div>
+        </dl>
+      </div>
+      <figure class="story-pic"><img src="assets/end-desktop.jpg" alt="Black Porsche 911 GTS under garage tube lights" width="1280" height="720" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="import" id="import">
     <div class="wrap">
-      <div class="inv-head">
-        <div>
-          <p class="eyebrow">Current inventory</p>
-          <h2>Luxury cars, <em>ready&nbsp;now</em></h2>
-          <p class="inv-sub">Cars marked on site are in our showroom and ready to view. Cars at port have landed and are clearing customs, so you can reserve one before it arrives.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filter cars">
-          <button type="button" data-f="all" aria-pressed="true">All <small id="cAll">22</small></button>
-          <button type="button" data-f="site" aria-pressed="false"><i class="dot site"></i>On site <small id="cSite">15</small></button>
-          <button type="button" data-f="port" aria-pressed="false"><i class="dot port"></i>At port <small id="cPort">7</small></button>
+      <p class="eyebrow">Import service</p>
+      <h2>From abroad to Defence, <em>handled for you</em></h2>
+      <p class="lead">Choose a car from the showroom, reserve one that has landed at port, or ask us to import the car you want.</p>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Tell us the car</h3><p>Make, model, year, colour and budget. We confirm what is on site, at port, or available to import.</p></li>
+        <li><span class="n">02</span><h3>We source and ship it</h3><p>We find the car, check it, agree the price with you and arrange shipping to Pakistan.</p></li>
+        <li><span class="n">03</span><h3>Port and customs</h3><p>Cars at port have landed and are clearing customs. You can reserve one before it reaches the showroom.</p></li>
+        <li><span class="n">04</span><h3>Handover in Lahore</h3><p>Inspect the car at 314 Main Boulevard, Defence, complete the paperwork and drive away.</p></li>
+      </ol>
+      <div class="brands" aria-label="Brands we deal in">
+        <span>Mercedes-Benz</span><span>Mercedes-AMG</span><span>BMW</span><span>Porsche</span><span>Bentley</span><span>Land Rover</span><span>Toyota Land Cruiser</span><span>Jaguar</span><span>Jeep</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Client reviews</p>
+      <h2>What our <em>clients say</em></h2>
+      <div class="rev-grid" id="revGrid"></div>
+      <div class="rev-empty" id="revEmpty">
+        <p>Bought a car from New Majid Motors? Your review helps the next buyer choose with confidence.</p>
+        <div class="rev-actions">
+          <a class="btn btn-gold" href="https://www.pakwheels.com/used-cars/dealers/new-majid-motors-showroom-in-lahore--2" target="_blank" rel="noopener">Review us on PakWheels</a>
+          <a class="btn btn-ghost-d" href="https://www.google.com/maps/search/?api=1&amp;query=New+Majid+Motors+314+Main+Boulevard+Defence+Lahore+Cantt" target="_blank" rel="noopener">Review us on Google</a>
         </div>
       </div>
-      <div class="grid" id="grid"></div>
     </div>
   </section>
 
@@ -416,73 +430,24 @@ footer .brand span{font-size:1rem;color:#fff}
 const WHATSAPP = "923326138818";
 const REVEAL_AT = 6; // seconds into the video when the name and slogan appear
 
-/* ===== Inventory (from Vehicle_Inventory sheet: red rows = at port) ===== */
-const CARS = [
-  ["Mercedes-Benz","G 400","port",["SUV"]],
-  ["Mercedes-Benz","E 350","port",["Saloon"]],
-  ["Jaguar","F-Pace 4WD","port",["SUV"]],
-  ["Mercedes-AMG","C 63","port",["Saloon","AMG"]],
-  ["BMW","i7 50 Sport Saloon","port",["Saloon","Electric"]],
-  ["Mercedes-AMG","SL 43","port",["Roadster","AMG"]],
-  ["BMW","4 Series","port",["Coupé"]],
-  ["Mercedes-AMG","GT 43","site",["Coupé","AMG"]],
-  ["BMW","i5 eDrive40 Sport","site",["Saloon","Electric"]],
-  ["BMW","i7","site",["Saloon","Electric"]],
-  ["Porsche","Taycan","site",["Sports saloon","Electric"]],
-  ["Mercedes-Benz","EQS 4WD","site",["Saloon","Electric"]],
-  ["BMW","iX xDrive50 4WD","site",["SUV","Electric"]],
-  ["Mercedes-Benz","EQE 350","site",["Saloon","Electric"]],
-  ["Mercedes-Benz","CLA","site",["Coupé"]],
-  ["BMW","i7 M Sport Saloon","site",["Saloon","Electric","Used"]],
-  ["Land Rover","Defender","site",["SUV"]],
-  ["Chevrolet","Camaro","site",["Coupé"]],
-  ["Jaguar","F-Type","site",["Coupé"]],
-  ["Mercedes-Benz","G 400","site",["SUV"],"Black with tan interior"],
-  ["Jaguar","F-Pace 4WD","site",["SUV"]],
-  ["Mercedes-Benz","E 200","site",["Saloon"]],
-];
-
-/* ===== Car photos: add your own photo for a car by putting the file in assets/cars/ and listing it here.
-   Example:  "G 400": "assets/cars/g400.jpg",
-   Best: front three-quarter view, same angle and plain background for every car. ===== */
-const CAR_PHOTOS = {
-};
-function loadPhotos(){
-  grid.querySelectorAll(".car").forEach(card=>{
-    const m = card.dataset.m, src = CAR_PHOTOS[m] || CAR_PHOTOS[card.dataset.key];
-    if (!src) return;
-    const ph = card.querySelector(".ph"), img = new Image();
-    img.className = "ph-photo"; img.alt = card.dataset.name; img.decoding = "async";
-    img.onload = ()=>{ ph.appendChild(img); ph.classList.add("has-photo"); };
-    img.src = src;
-  });
-}
+/* ===== Stock counts shown in the hero ===== */
+const STOCK = { site: 15, port: 7 };
 const wa = (msg) => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : "#contact";
-const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
-const grid = document.getElementById("grid");
-// on-site first, then at port
-const sorted = [...CARS].sort((a,b)=> (a[2]===b[2]?0:a[2]==="site"?-1:1));
-grid.innerHTML = sorted.map(([make,model,st,tags,note])=>{
-  const label = st==="site" ? "On site" : "At port";
-  const msg = `Hello New Majid Motors, I'm interested in the ${make} ${model}${note?" ("+note+")":""} (${label}). Is it available?`;
-  return `<article class="car" data-s="${st}" data-m="${model}" data-key="${make} ${model}" data-name="${make} ${model}">
-    <div class="ph"><img class="ph-flag" src="assets/flags.svg" alt=""><div class="ph-reflect"></div><div class="ph-show"><span class="ph-make">${make.replace("Mercedes-","Mercedes&#8209;")}</span><span class="ph-model">${model}</span></div></div>
-    <div class="top"><span class="make">${make}</span><span class="status ${st}"><i class="dot ${st}"></i>${label}</span></div>
-    <h3 class="model">${model}</h3>${note?`<p class="note">${note}</p>`:""}
-    <div class="bottom"><div class="tags">${tags.map(t=>`<span class="tag${t==="Electric"?" ev":""}">${t}</span>`).join("")}</div>
-    <a class="ask" href="${wa(msg)}" ${WHATSAPP?'target="_blank" rel="noopener"':""}>Enquire ${arrow}</a></div>
-  </article>`;
-}).join("");
-loadPhotos();
-const nS = CARS.filter(c=>c[2]==="site").length, nP = CARS.length-nS;
-for (const [id,v] of [["nSite",nS],["nPort",nP],["cSite",nS],["cPort",nP],["cAll",CARS.length]]) document.getElementById(id).textContent=v;
+document.getElementById("nSite").textContent = STOCK.site; document.getElementById("nPort").textContent = STOCK.port;
 document.querySelectorAll(".js-wa").forEach(a=>{ if(WHATSAPP){ a.href=wa("Hello New Majid Motors, I'd like to book a viewing."); a.target="_blank"; a.rel="noopener"; }});
 
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const f=b.dataset.f;
-  grid.querySelectorAll(".car").forEach(c=>c.classList.toggle("hide", f!=="all" && c.dataset.s!==f));
-}));
+/* ===== Client reviews: paste REAL reviews here (from PakWheels, Google or WhatsApp, with the client's permission).
+   Example:  { name: "Ahmed K.", source: "Google", stars: 5, text: "Smooth import of my Land Cruiser..." },
+   While this list is empty, the section invites visitors to leave a review instead. ===== */
+const REVIEWS = [
+];
+(function(){
+  const g = document.getElementById("revGrid"), empty = document.getElementById("revEmpty");
+  if (!REVIEWS.length) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  g.innerHTML = REVIEWS.map(r => `<figure class="rev"><span class="stars" aria-label="${r.stars} out of 5">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span><blockquote>${esc(r.text)}</blockquote><cite>${esc(r.name)} · ${esc(r.source)}</cite></figure>`).join("");
+  empty.querySelector("p").textContent = "Bought a car from us? Add your review.";
+})();
 
 /* ===== Hero title: split into letters ===== */
 const h1 = document.getElementById("name"); let i=0;
