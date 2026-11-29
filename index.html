@@ -848,23 +848,35 @@ try {
     const setSpeedo = buildDial(document.getElementById("gSpeedo"), 340, 40, 20, 0, "km/h", 1, "");
     const gGear = document.getElementById("gGear");
     // same rpm curve the engine sound was made from (starter, catch, two revs, idle)
-    const RK = [[0,0],[0.55,0],[0.95,260],[1.05,1900],[1.45,1500],[2.3,960],[2.9,880],[3.05,4300],[3.3,4400],[4.1,1300],[4.6,920],[5.1,880],[5.25,5600],[5.55,5700],[6.5,1400],[7.2,910],[8,880]];
+    // exact rpm curve the engine sound was synthesised from, sampled every 20 ms (0-8 s), then idle
+    const RPM = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,9,19,32,45,58,71,84,97,110,123,136,149,162,175,188,201,214,227,240,306,476,752,1080,1408,1678,1832,1870,1850,1830,1810,1790,1770,1750,1730,1710,1690,1670,1650,1630,1610,1590,1570,1550,1530,1511,1495,1481,1468,1456,1443,1430,1417,1405,1392,1379,1367,1354,1341,1328,1316,1303,1290,1278,1265,1252,1240,1227,1214,1201,1189,1176,1163,1151,1138,1125,1112,1100,1087,1074,1062,1049,1036,1024,1011,998,985,973,964,958,955,952,949,947,944,941,939,936,933,931,928,925,923,920,917,915,912,909,907,904,901,899,896,893,891,888,885,902,1052,1355,1792,2248,2704,3160,3616,3997,4229,4312,4320,4328,4336,4344,4352,4360,4368,4376,4384,4388,4368,4319,4245,4168,4090,4013,3935,3858,3780,3703,3625,3548,3470,3393,3315,3238,3160,3083,3005,2928,2850,2773,2695,2618,2540,2463,2385,2308,2230,2153,2075,1998,1920,1843,1765,1688,1610,1533,1455,1380,1323,1287,1270,1254,1239,1224,1209,1194,1178,1163,1148,1133,1118,1102,1087,1072,1057,1042,1026,1011,996,981,966,950,936,925,919,917,915,914,912,910,909,907,906,904,902,901,899,898,896,894,893,891,890,888,886,885,883,908,1116,1535,2138,2768,3397,4026,4656,5181,5499,5610,5617,5623,5630,5637,5643,5650,5657,5663,5670,5677,5683,5690,5680,5639,5564,5474,5383,5293,5202,5112,5021,4931,4840,4750,4659,4568,4478,4387,4297,4206,4116,4025,3935,3844,3754,3663,3573,3482,3392,3301,3211,3120,3030,2939,2848,2758,2667,2577,2486,2396,2305,2215,2124,2034,1943,1853,1762,1672,1581,1494,1429,1389,1372,1358,1344,1330,1316,1302,1288,1274,1260,1246,1232,1218,1204,1190,1176,1162,1148,1134,1120,1106,1092,1078,1064,1050,1036,1022,1008,994,980,966,952,938,925,915,910,909,908,907,906,906,905,904,903,903,902,901,900,900,899,898,897,897,896,895,894,894,893,892,891,891,890,889,888,888,887,886,885,885,884,883,882,882,881,880];
     function rpmAt(s) {
       if (s >= 8) return 880 + 14 * Math.sin(s * 6.3) + 7 * Math.sin(s * 15.1);
-      let i = 1; while (i < RK.length - 1 && s > RK[i][0]) i++;
-      const [t0, r0] = RK[i - 1], [t1, r1] = RK[i]; return r0 + (r1 - r0) * Math.min(1, Math.max(0, (s - t0) / (t1 - t0)));
+      const f = Math.max(0, s) * 50, i = Math.floor(f), w = f - i;
+      return RPM[i] + (RPM[Math.min(i + 1, RPM.length - 1)] - RPM[i]) * w;
     }
-    let shownR = 0, shownS = 0, gaugeRaf = 0, perfT0 = 0;
-    function gaugeTick() {
+    let shownR = 0, shownS = 0, gaugeRaf = 0, perfT0 = 0, lastTick = 0;
+    // the moment of the sound actually coming out of the speaker (accounts for output/Bluetooth latency
+    // and for currentTime advancing in coarse steps), so the needle moves with what you hear
+    function heardTime() {
+      if (ac.getOutputTimestamp) {
+        const o = ac.getOutputTimestamp();
+        if (o.contextTime > 0 && o.performanceTime > 0) return o.contextTime + (performance.now() - o.performanceTime) / 1000;
+      }
+      return ac.currentTime - (ac.outputLatency || ac.baseLatency || 0);
+    }
+    function gaugeTick(now) {
+      const dt = lastTick ? Math.min(0.1, (now - lastTick) / 1000) : 0.016; lastTick = now;
+      const kR = reduce ? 1 : 1 - Math.exp(-dt * 28), kS = reduce ? 1 : 1 - Math.exp(-dt * 14);   // frame-rate independent, ~35 ms needle lag
       let tr = 0, ts = 0;
       if (running) {
-        const s = ac && engT0 !== null ? ac.currentTime - engT0 : (performance.now() - perfT0) / 1000;
+        const s = ac && engT0 !== null ? heardTime() - engT0 : (performance.now() - perfT0) / 1000;
         if (s >= 0) { tr = rpmAt(s); if (s < 0.9) { const k = Math.sin(Math.PI * s / 0.9); tr = Math.max(tr, 9000 * k); ts = 340 * k; } }   // key-on needle sweep
       }
-      shownR += (tr - shownR) * (reduce ? 1 : 0.28); shownS += (ts - shownS) * (reduce ? 1 : 0.2);
+      shownR += (tr - shownR) * kR; shownS += (ts - shownS) * kS;
       setTacho(shownR); setSpeedo(shownS);
       if (running || Math.abs(shownR) > 2 || Math.abs(shownS) > 0.5) gaugeRaf = requestAnimationFrame(gaugeTick);
-      else { gaugeRaf = 0; setTacho(0); setSpeedo(0); }
+      else { gaugeRaf = 0; lastTick = 0; setTacho(0); setSpeedo(0); }
     }
     function gaugesWake() { cluster.classList.toggle("on", running); gGear.textContent = running ? "N" : "P"; if (!gaugeRaf) gaugeRaf = requestAnimationFrame(gaugeTick); }
     setTacho(0); setSpeedo(0);
