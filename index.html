@@ -768,7 +768,7 @@ try {
     const ac = ACtx ? new ACtx() : null, master = ac ? ac.createGain() : null;
     if (ac) master.connect(ac.destination);
     let startBuf = null, idleBuf = null, srcs = [];
-    const IGN = 1.75, IDLE_A = 3.4, IDLE_B = 6.9, XF = 0.35;   // seconds in engine.m4a
+    const IGN = 0.0, IDLE_A = 8.2, IDLE_B = 12.6, XF = 0.35;   // engine.m4a: starter, catch, two revs (0-8 s), then steady idle
     if (ac) fetch("assets/engine.m4a").then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => {
       const sr = buf.sampleRate, ch = buf.numberOfChannels;
       const s0 = Math.floor(IGN * sr), a = Math.floor(IDLE_A * sr), e = Math.floor(IDLE_B * sr), x = Math.floor(XF * sr), n = e - a - x;
