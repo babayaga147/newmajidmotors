@@ -26,6 +26,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+/* lighter scrolling: below-the-fold sections are only laid out and painted when near the screen */
+.story,.import,.reviews,.close,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.hero{contain:layout paint}
 body{background:var(--bg);color:var(--ink);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -42,7 +45,7 @@ img,video{display:block;max-width:100%}
 .btn-gold:hover{background:#ececec;border-color:#ececec;box-shadow:0 14px 40px -12px rgba(0,0,0,.55)}
 .inv .btn-gold,.close .btn-gold{border-color:#14130f;box-shadow:0 10px 30px -16px rgba(20,19,15,.45)}
 .close .btn-gold:hover{background:#14130f;color:#fff}
-.btn-ghost{border:1px solid rgba(243,239,230,.28);color:var(--ink);backdrop-filter:blur(6px);background:rgba(5,5,5,.25)}
+.btn-ghost{border:1px solid rgba(243,239,230,.28);color:var(--ink);background:rgba(5,5,5,.45)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold-1)}
 .btn svg{width:16px;height:16px}
 
@@ -58,7 +61,7 @@ img,video{display:block;max-width:100%}
 .nav-links a:not(.btn):hover{color:var(--gold-1)}
 .nav-links a:not(.btn):hover::after{transform:scaleX(1)}
 .nav .btn{height:42px;padding:0 20px}
-.nav.solid{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid #e4e2dc}
+.nav.solid{background:rgba(255,255,255,.97);border-bottom:1px solid #e4e2dc}
 .nav.solid .brand span,.nav.solid .nav-links a:not(.btn){color:#14130f}
 body:not(.revealed) .nav{opacity:0;transform:translateY(-14px);pointer-events:none}
 
@@ -140,7 +143,7 @@ body:not(.revealed) .nav{opacity:0;transform:translateY(-14px);pointer-events:no
 .cluster.on .g{box-shadow:0 0 0 2px #3a3b3e,0 0 0 4px #121213,0 0 0 5px #6a6b70,0 18px 40px rgba(0,0,0,.7),inset 0 0 26px rgba(0,0,0,.9),0 0 34px rgba(255,255,255,.06)}
 @media (max-width:760px){.cluster{top:78px;left:10px;transform:scale(.46);transform-origin:top left}}
 @media (max-width:1024px) and (min-width:761px){.cluster{transform:translateY(-50%) scale(.8);transform-origin:left center}}
-.pill{display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.45);backdrop-filter:blur(10px);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
+.pill{display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.72);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s}
 .pill:hover{transform:translateY(-2px);border-color:#fff}
 .pill:active{transform:scale(.97)}
 .pill svg{width:18px;height:18px;flex:none}
@@ -152,7 +155,7 @@ body:not(.revealed) .nav{opacity:0;transform:translateY(-14px);pointer-events:no
   .three-on .title{bottom:clamp(18px,3vh,32px)}
 }
 .ctrls{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);display:flex;gap:10px;z-index:2}
-.ctrl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,239,230,.25);background:rgba(0,0,0,.35);backdrop-filter:blur(8px);transition:transform .25s var(--ease),border-color .25s,color .25s}
+.ctrl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,239,230,.25);background:rgba(0,0,0,.6);transition:transform .25s var(--ease),border-color .25s,color .25s}
 .ctrl:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold-1)}
 .ctrl:active{transform:scale(.95)}
 .ctrl svg{width:18px;height:18px}
@@ -543,7 +546,7 @@ snd.addEventListener("click", ()=>{
 
 /* nav background after hero */
 const nav = document.getElementById("nav");
-addEventListener("scroll", ()=> nav.classList.toggle("solid", scrollY > innerHeight*0.6), {passive:true});
+let navTick = false; addEventListener("scroll", ()=>{ if (navTick) return; navTick = true; requestAnimationFrame(()=>{ nav.classList.toggle("solid", scrollY > innerHeight*0.6); navTick = false; }); }, {passive:true});
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 <!-- ===== 3D garage hero (three.js). Falls back to the video hero if WebGL, the CDN or the model fails. ===== -->
@@ -627,7 +630,8 @@ try {
   controls.minPolarAngle = 0.9; controls.maxPolarAngle = 1.52;
   controls.autoRotate = false; controls.autoRotateSpeed = 0.55;   // still by default: the scene only redraws when something moves
   // phones: one-finger sideways drag turns the car, vertical swipes still scroll the page
-  if (mobile) { controls.enableZoom = false; controls.rotateSpeed = 0.9; canvas.style.touchAction = "pan-y"; }
+  controls.enableZoom = false;   // never hijack the mouse wheel / trackpad: scrolling over the hero scrolls the page
+  if (mobile) { controls.rotateSpeed = 0.9; canvas.style.touchAction = "pan-y"; }
 
   /* ---------- car ---------- */
   const draco = new DRACOLoader(); draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.7/");
@@ -814,7 +818,7 @@ try {
       srcs = [s1, s2];
     }
     const btnEngine = document.getElementById("btnEngine"), btnLamps = document.getElementById("btnLamps"), btnSpin = document.getElementById("btnSpin");
-    let running = false, lamps = false, shake = 0, lampLevel = 0;
+    let running = false, lamps = false, shake = 0, lampLevel = 0, visible = true;
 
     /* ---------- gauge cluster: tacho + speedo follow the engine sound's timeline ---------- */
     let engT0 = null;   // AudioContext time the start-up sound began
@@ -867,6 +871,7 @@ try {
       }
       shownR += (tr - shownR) * kR; shownS += (ts - shownS) * kS;
       setTacho(shownR); setSpeedo(shownS);
+      if (!visible) { gaugeRaf = 0; lastTick = 0; return; }   // hero scrolled away: stop drawing the gauges
       if (running || Math.abs(shownR) > 2 || Math.abs(shownS) > 0.5) gaugeRaf = requestAnimationFrame(gaugeTick);
       else { gaugeRaf = 0; lastTick = 0; setTacho(0); setSpeedo(0); }
     }
@@ -894,9 +899,10 @@ try {
 
     /* ---------- loop ---------- */
     let needs = true; controls.addEventListener("change", () => { needs = true; });
-    function resize() { needs = true; const w = hero.clientWidth, h = hero.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 46 : 32; camera.updateProjectionMatrix(); }
-    resize(); addEventListener("resize", resize);
-    let visible = true; new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+    let lastW = 0, lastH = 0;
+    function resize() { const w = hero.clientWidth, h = hero.clientHeight; if (w === lastW && h === lastH) return; lastW = w; lastH = h; needs = true; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 0.8 ? 46 : 32; camera.updateProjectionMatrix(); }
+    resize(); let rzT = 0; addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(resize, 150); }, { passive: true });   // phone URL bar show/hide no longer re-allocates the canvas mid-scroll
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { needs = true; gaugesWake(); } }).observe(hero);
     let introDone = false, revealed = false;
     // speed: draw only when something changes, and lower the resolution on slow devices
     let last = 0, slowFrames = 0, measured = 0, dpr = renderer.getPixelRatio();
